@@ -16,12 +16,25 @@ public class Answer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "question_id", nullable = false, unique = true)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "question_id", nullable = false)
     private Question question;
+
+    // Kis answer ka answer hai. null = seedha sawal ka answer
+    @Column(name = "parent_answer_id")
+    private Long parentAnswerId;
+
+    @Column(name = "reader_name", nullable = false, length = 50)
+    private String readerName;
 
     @Column(nullable = false, columnDefinition = "TEXT")
     private String text;
+
+    @Column(name = "is_admin", nullable = false)
+    private boolean admin;
+
+    @Column(name = "report_count", nullable = false)
+    private Integer reportCount = 0;
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;

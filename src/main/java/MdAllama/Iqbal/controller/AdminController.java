@@ -28,15 +28,16 @@ public class AdminController {
         return adminService.getQuestions(reported);
     }
 
-    @PutMapping("/questions/{id}/answer")
-    public AnswerDto answer(@PathVariable Long id, @Valid @RequestBody AnswerRequest request) {
-        return adminService.answerQuestion(id, request);
+    @DeleteMapping("/questions/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteQuestion(@PathVariable Long id) {
+        adminService.deleteQuestion(id);
     }
 
-    @PatchMapping("/questions/{id}/status")
+    @DeleteMapping("/answers/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void updateStatus(@PathVariable Long id, @Valid @RequestBody UpdateStatusRequest request) {
-        adminService.updateQuestionStatus(id, request.status());
+    public void deleteAnswer(@PathVariable Long id) {
+        adminService.deleteAnswer(id);
     }
 
     @PutMapping("/stanzas/{id}")

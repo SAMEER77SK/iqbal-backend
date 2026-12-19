@@ -1,9 +1,7 @@
 package MdAllama.Iqbal.dto;
 
-import MdAllama.Iqbal.enums.QuestionStatus;
-
 import java.time.LocalDateTime;
+import java.util.List;
 
 public record AdminQuestionDto(Long id, String poem, Integer stanzaNumber, String readerName, String text,
-                               QuestionStatus status, Integer reportCount, LocalDateTime createdAt,
-                               AnswerDto answer) {}
+                               Integer reportCount, LocalDateTime createdAt, List<AdminAnswerDto> answers) {}
